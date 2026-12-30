@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANUS · 右手追踪</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20292c;font:15px "Noto Sans CJK SC",sans-serif}header,nav,footer,.row,.bar{display:flex;align-items:center;gap:14px}
+header{height:68px;padding:0 3%;border-bottom:1px solid #dce1e2}strong{font:900 21px Arial}small,footer{color:#637078;font-size:13px}#status{margin-left:auto;color:#08765c;font-weight:bold}
+main{display:grid;grid-template-columns:1fr 360px;height:calc(100dvh - 68px)}
+section{position:relative;min-width:0;background:radial-gradient(ellipse at 48% 40%,#36454b,#182125 83%);color:white}
+canvas{position:absolute;inset:0;touch-action:none}nav,footer{position:absolute;left:22px;right:22px}nav{top:20px;gap:4px}footer{bottom:18px;color:#d0dbde;justify-content:space-between}
+button{display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit;border:0;border-radius:6px;font:inherit;padding:9px}
+button:hover,button.on{background:#ffffff24}#pause{margin-left:auto}aside{padding:8px 25px;overflow:auto}
+h2{font-size:17px;margin:22px 0 18px}.row{margin-bottom:15px}.row i{width:10px;height:10px;border-radius:50%}.row span{width:48px}
+b{font:16px "DejaVu Sans Mono",monospace;margin-left:auto}hr{border:0;border-top:1px solid #e2e7e9;margin:23px 0}
+.bar{height:6px;background:#edf0f2;flex:1;border-radius:4px;overflow:hidden}.bar div{height:100%}
+#notice{position:absolute;top:48%;width:100%;text-align:center;pointer-events:none}
+@media(max-width:800px){main{display:block;height:auto}section{height:55dvh;min-height:345px}header{height:56px;font-size:13px;gap:9px}strong{font-size:17px}nav,footer{left:12px;right:12px}aside{padding-bottom:26px}header small{display:none}}
+</style>
+<style>
+#grid{display:grid;grid-template-columns:repeat(5,1fr);font:14px/2 "DejaVu Sans Mono",monospace;text-align:right}
+#grid span:nth-child(5n+1){text-align:left;font-family:inherit}
+#grid span:nth-child(-n+5){color:#718088}
+#grid .limit{color:#be3f0e;font-weight:bold}
+.caption{position:absolute;top:74px;width:50%;text-align:center;color:#c7dbdf;font:600 14px Arial;pointer-events:none}
+#robot{left:50%}section:after{position:absolute;content:"";left:50%;top:74px;bottom:56px;border-left:1px solid #ffffff26;pointer-events:none}
+@media(max-width:800px){header strong{font-size:14px}header{gap:6px;font-size:12px}.caption{font-size:12px}}
+</style>
+<header><strong>MANUS × WUJI</strong>右手虚拟遥操作<small>仿真预览</small><span id="status">连接中</span><span id="power"></span></header>
+<main><section><canvas></canvas><nav><button class="on">斜视</button><button>手背</button><button>掌心</button><button id="pause"></button><button id="reset"></button><button id="save"></button></nav>
+<div id="notice"></div><footer><span id="device">右手</span><span id="rate"></span></footer></section>
+<aside><h2>虚拟目标角 <small id="limits">加载模型</small></h2><div id="grid"></div><hr>
+<h2>手指弯曲角 <small>· 指节夹角之和</small></h2><div id="curl"></div><hr>
+<h2>拇指与指尖距离 <small>· mm</small></h2><div id="dist"></div><hr>
+<div class="row">骨骼节点<b id="count">–</b></div><div class="row">最新帧龄<b id="age">–</b></div>
+</aside></main><script type="module" src="/hand.js"></script></html>

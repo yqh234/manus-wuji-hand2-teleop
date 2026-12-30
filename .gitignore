@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+work/
+outputs/*.csv
+outputs/*.png
+outputs/*invalid*.json
+outputs/*bad*.json
+outputs/manus_mapping_calibration.json
+manus/MANUS Core Dashboard*/
+manus/**/lib/
+manus/**/_manus_sdk*.so
+manus/**/_manus_sdk*.pyd
+*.tar.gz
+.DS_Store
+
